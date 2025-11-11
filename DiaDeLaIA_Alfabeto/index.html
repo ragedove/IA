@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reconocimiento de Señales</title>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0"></script>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="main-layout">
+    <div id="main-content" class="panel-column">
+      <h1>Detector de Alfabeto</h1>
+      <div class="video-section">
+        <video id="input_video" width="640" height="480" autoplay playsinline></video>
+      </div>
+      <div id="output" class="panel info-panel">Esperando seña...</div>
+
+      <div id="recorder" class="panel data-recorder-panel">
+        <h2>Recolectar Datos para el Abecedario</h2>
+        <div class="form-group">
+          <label for="letra">Letra:</label>
+          <select id="letra" class="select-field">
+            <option value="">Selecciona una letra</option>
+            <script>
+              for (let i = 65; i <= 90; i++) {
+                document.write(`<option value="${String.fromCharCode(i)}">${String.fromCharCode(i)}</option>`);
+              }
+              document.write(`<option value="Ñ">Ñ</option>`);
+            </script>
+          </select>
+        </div>
+        <div class="button-group">
+          <button onclick="grabarEjemplo()" class="btn primary">Grabar ejemplo</button>
+          <button onclick="entrenarModeloLocal()" class="btn primary">Entrenar modelo</button>
+          <button onclick="descargarDatos()" class="btn secondary">Descargar CSV</button>
+        </div>
+        <p id="contador">Ejemplos grabados: 0</p>
+        <h3>Subir CSV</h3>
+        <input type="file" id="csvUploader" accept=".csv" class="file-input" />
+      </div>
+    </div>
+
+    <div id="text-zone" class="panel-column text-output-panel">
+      <h2>Texto Detectado</h2>
+      <div id="textoDetectado" class="detected-text-area"></div>
+      <div class="button-group text-actions">
+        <button onclick="toggleAutoEscritura()" class="btn primary">Iniciar auto-escritura</button>
+        <button onclick="agregarEspacio()" class="btn secondary">Agregar espacio</button>
+        <button onclick="borrarUltimaLetra()" class="btn secondary">Borrar letra</button>
+        <button onclick="borrarTodo()" class="btn secondary">Borrar todo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
